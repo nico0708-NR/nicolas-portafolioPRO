@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nicolás Rodríguez | Custom Software & AI Solutions for Growing Businesses</title>
+<meta name="description" content="I build custom websites, web applications, business automation, and AI-powered solutions that help small and medium businesses save time, cut costs, and grow." />
+<meta property="og:title" content="Nicolás Rodríguez | Custom Software & AI Solutions for Growing Businesses" />
+<meta property="og:description" content="Custom web applications, automation, and AI integration for small and medium businesses." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   Nicolás — Portfolio CSS · Dark SaaS premium · Syne + DM Sans
+═══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #080a0f;
+  --bg-surface:  #0d1017;
+  --bg-raised:   #121620;
+  --border:      rgba(255,255,255,0.07);
+  --border-h:    rgba(255,255,255,0.13);
+  --text:        #edf0f7;
+  --muted:       #7a8599;
+  --dim:         #3d4557;
+  --accent:      #3b82f6;
+  --accent-g:    rgba(59,130,246,0.22);
+  --accent-alt:  #a78bfa;
+  --indigo:      #6366f1;
+  --indigo-g:    rgba(99,102,241,0.22);
+  --orange:      #f97316;
+  --orange-g:    rgba(249,115,22,0.22);
+  --green:       #22c55e;
+  --font-d:      'Syne', sans-serif;
+  --font-b:      'DM Sans', sans-serif;
+  --ease:        cubic-bezier(0.16,1,0.3,1);
+  --r:           14px;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-b); font-size: 16px; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg-raised); border-radius: 99px; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+.section { padding: 100px 0; }
+
+/* ── REVEAL ────────────────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .4s; }
+.reveal-delay-5 { transition-delay: .5s; }
+
+/* ── SECTION COMMON ────────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-d); font-size: 11px; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+}
+.section-label::before { content:''; width:22px; height:1px; background:var(--accent); opacity:.6; }
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-header .section-label { justify-content: center; }
+.section-header .section-label::before { display: none; }
+.section-title { font-family: var(--font-d); font-size: clamp(26px,4vw,40px); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 14px; }
+.section-desc { font-size: 16px; color: var(--muted); max-width: 500px; margin: 0 auto; font-weight: 300; }
+
+/* ═══════════════════════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════════════════════ */
+.navbar { position: fixed; top:0; left:0; right:0; z-index:100; padding:18px 0; transition: background .4s var(--ease), padding .4s, border-color .4s; border-bottom:1px solid transparent; }
+.navbar.scrolled { background: rgba(8,10,15,.88); backdrop-filter: blur(20px); padding:12px 0; border-bottom-color: var(--border); }
+.nav-inner { max-width:1200px; margin:0 auto; padding:0 28px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.nav-logo { font-family:var(--font-d); font-size:18px; font-weight:700; display:flex; align-items:center; gap:8px; letter-spacing:-.02em; }
+.nav-logo:hover { opacity:.8; }
+.logo-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); animation:pulse 2.5s infinite; }
+@keyframes pulse { 0%,100%{box-shadow:0 0 8px var(--accent)}50%{box-shadow:0 0 18px var(--accent),0 0 30px var(--accent-g)} }
+.nav-links { display:flex; list-style:none; align-items:center; gap:4px; }
+.nav-links a { font-size:14px; font-weight:500; color:var(--muted); padding:6px 13px; border-radius:99px; transition:color .2s, background .2s; }
+.nav-links a:hover { color:var(--text); background:var(--bg-raised); }
+.nav-cta { background:var(--accent)!important; color:#fff!important; font-weight:600!important; padding:6px 16px!important; }
+.nav-cta:hover { background:#2563eb!important; }
+
+.lang-switcher { display:flex; align-items:center; gap:4px; }
+.lang-btn { background:none; border:none; font-size:12px; font-weight:600; font-family:var(--font-d); color:var(--muted); cursor:pointer; padding:4px 8px; border-radius:6px; letter-spacing:.06em; transition:color .2s, background .2s; }
+.lang-btn:hover { color:var(--text); background:var(--bg-raised); }
+.lang-btn.active { color:var(--accent); background:rgba(59,130,246,.1); }
+.lang-sep { color:var(--dim); font-size:11px; }
+
+.hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:4px; }
+.hamburger span { display:block; width:22px; height:2px; background:var(--text); border-radius:2px; transition:transform .3s, opacity .3s; }
+
+.mobile-menu { display:none; position:fixed; inset:0; background:rgba(8,10,15,.97); z-index:99; padding-top:90px; backdrop-filter:blur(16px); }
+.mobile-menu ul { list-style:none; padding:24px 32px; }
+.mobile-menu ul li { border-bottom:1px solid var(--border); }
+.mobile-menu ul li a { display:block; padding:18px 0; font-family:var(--font-d); font-size:22px; font-weight:700; color:var(--text); transition:color .2s, padding-left .2s; }
+.mobile-menu ul li a:hover { color:var(--accent); padding-left:8px; }
+.mobile-menu.open { display:block; }
+.mobile-lang { display:flex; gap:12px; padding:20px 32px; }
+.mobile-lang .lang-btn { font-size:16px; padding:6px 12px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════════════ */
+.hero { position:relative; min-height:100vh; display:flex; align-items:center; overflow:hidden; }
+.hero-bg { position:absolute; inset:0; pointer-events:none; }
+.hero-glow { position:absolute; border-radius:50%; filter:blur(100px); opacity:.18; }
+.glow-1 { width:700px; height:700px; background:var(--accent); top:-200px; right:-100px; }
+.glow-2 { width:500px; height:500px; background:var(--accent-alt); bottom:-100px; left:-100px; }
+.glow-3 { width:600px; height:600px; background:var(--accent); top:50%; left:50%; transform:translate(-50%,-50%); opacity:.1; }
+.hero-grid { position:absolute; inset:0; background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px); background-size:60px 60px; mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,black 0%,transparent 70%); }
+.hero-content { position:relative; z-index:2; padding-top:100px; padding-bottom:80px; }
+.hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(59,130,246,.08); border:1px solid rgba(59,130,246,.2); color:#93c5fd; font-size:13px; font-weight:500; padding:6px 14px; border-radius:99px; margin-bottom:28px; }
+.badge-dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); animation:pulse 2s infinite; }
+.hero-title { font-family:var(--font-d); font-size:clamp(42px,7vw,84px); font-weight:800; line-height:1.05; letter-spacing:-.03em; margin-bottom:18px; }
+.hero-title em { font-style:normal; background:linear-gradient(135deg,#60a5fa 0%,#a78bfa 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.hero-role { font-family:var(--font-d); font-size:clamp(18px,2.5vw,24px); font-weight:600; color:var(--muted); margin-bottom:22px; letter-spacing:-.01em; }
+.role-accent { color:var(--accent); font-style:italic; }
+.hero-sub { font-size:clamp(15px,1.5vw,17px); color:var(--muted); font-weight:300; max-width:520px; margin-bottom:40px; line-height:1.75; }
+.hero-actions { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px; }
+.btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-d); font-size:15px; font-weight:600; padding:12px 24px; border-radius:99px; cursor:pointer; transition:all .25s var(--ease); white-space:nowrap; border:none; }
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-primary:hover { background:#2563eb; transform:translateY(-2px); box-shadow:0 8px 28px var(--accent-g); }
+.btn-ghost { background:transparent; color:var(--muted); border:1px solid var(--border); }
+.btn-ghost:hover { color:var(--text); border-color:var(--border-h); background:var(--bg-raised); transform:translateY(-2px); }
+.hero-stats { display:flex; align-items:center; gap:28px; }
+.stat strong { display:block; font-family:var(--font-d); font-size:26px; font-weight:800; color:var(--text); letter-spacing:-.02em; line-height:1; }
+.stat span { font-size:12px; color:var(--muted); margin-top:4px; display:block; }
+.stat-divider { width:1px; height:38px; background:var(--border); }
+.hero-scroll { position:absolute; bottom:36px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; z-index:2; }
+.hero-scroll span { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); font-family:var(--font-d); }
+.scroll-line { width:1px; height:38px; background:linear-gradient(to bottom,var(--dim),transparent); animation:sd 2s infinite; }
+@keyframes sd { 0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom} }
+.br-desktop { display:none; }
+@media(min-width:768px){.br-desktop{display:block}}
+
+/* ═══════════════════════════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════════════════════════ */
+.about { border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--bg-surface); }
+.about-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:72px; align-items:start; }
+.about-left .section-title { margin-bottom:0; }
+.about-text { font-size:15px; color:var(--muted); line-height:1.8; font-weight:300; margin-bottom:18px; }
+.about-tags { display:flex; flex-wrap:wrap; gap:9px; }
+.tag { font-size:12px; font-weight:500; color:var(--muted); background:var(--bg-raised); border:1px solid var(--border); padding:5px 13px; border-radius:99px; transition:border-color .2s, color .2s; }
+.tag:hover { border-color:var(--border-h); color:var(--text); }
+.tag-english { color:#86efac; background:rgba(74,222,128,.08); border-color:rgba(74,222,128,.25); font-weight:600; }
+.tag-cisco { color:#93c5fd; background:rgba(59,130,246,.08); border-color:rgba(59,130,246,.2); }
+.tag-sena { color:#fbbf24; background:rgba(251,191,36,.08); border-color:rgba(251,191,36,.2); }
+
+/* ═══════════════════════════════════════════════════════════════
+   FEATURED SEPARATOR
+═══════════════════════════════════════════════════════════════ */
+.featured-label { display:flex; align-items:center; gap:16px; margin-bottom:28px; color:var(--muted); font-family:var(--font-d); font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; }
+.feat-line { flex:1; height:1px; background:var(--border); }
+
+/* ═══════════════════════════════════════════════════════════════
+   PROJECTS FEATURED (3 col — NicoIND, NicoShield, ShopForge)
+═══════════════════════════════════════════════════════════════ */
+.projects-featured { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; margin-bottom:0; }
+
+.project-featured {
+  position:relative; overflow:hidden;
+  background:var(--bg-surface); border:1px solid rgba(59,130,246,.2);
+  border-radius:20px; padding:28px;
+  transition:border-color .3s, transform .3s var(--ease), box-shadow .3s;
+  display:flex; flex-direction:column;
+}
+.project-featured:hover { border-color:rgba(59,130,246,.45); transform:translateY(-5px); box-shadow:0 24px 60px rgba(0,0,0,.5), 0 0 50px rgba(59,130,246,.08); }
+
+.feat-glow { position:absolute; top:-80px; right:-80px; width:260px; height:260px; background:var(--accent); border-radius:50%; filter:blur(80px); opacity:.07; pointer-events:none; }
+.feat-glow-orange { background:var(--orange); }
+.feat-glow-indigo { background:var(--indigo); }
+
+/* Normal project grid */
+.projects-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+
+/* SHARED CARD */
+.project-card { background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--r); padding:24px; display:flex; flex-direction:column; gap:0; transition:border-color .3s, transform .3s var(--ease), box-shadow .3s; }
+.project-card:hover { border-color:rgba(59,130,246,.25); transform:translateY(-3px); box-shadow:0 16px 50px rgba(0,0,0,.35); }
+
+.card-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; }
+.card-icon { width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:rgba(59,130,246,.08); border:1px solid rgba(59,130,246,.15); color:var(--accent); flex-shrink:0; }
+.card-icon-shield { background:rgba(167,139,250,.08); border-color:rgba(167,139,250,.15); color:var(--accent-alt); }
+.card-icon-shop { background:rgba(249,115,22,.08); border-color:rgba(249,115,22,.15); color:var(--orange); }
+.card-icon-ind { background:rgba(99,102,241,.1); border-color:rgba(99,102,241,.2); color:var(--indigo); }
+
+.card-badges-top { display:flex; flex-direction:column; gap:5px; align-items:flex-end; }
+.badge-featured { font-size:10px; font-weight:700; font-family:var(--font-d); letter-spacing:.1em; text-transform:uppercase; color:var(--accent-alt); background:rgba(167,139,250,.1); border:1px solid rgba(167,139,250,.2); padding:3px 10px; border-radius:99px; }
+.badge-live { font-size:11px; font-weight:600; color:var(--green); }
+
+.card-links { display:flex; gap:7px; opacity:.4; transition:opacity .2s; }
+.project-card:hover .card-links { opacity:1; }
+.icon-link { width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:8px; background:var(--bg-raised); border:1px solid var(--border); color:var(--muted); transition:background .2s, color .2s, border-color .2s; }
+.icon-link:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+.card-title { font-family:var(--font-d); font-size:20px; font-weight:700; color:var(--text); margin-bottom:5px; letter-spacing:-.01em; }
+.card-category { font-size:12px; color:var(--accent); font-weight:500; margin-bottom:12px; text-transform:uppercase; letter-spacing:.06em; }
+.card-desc { font-size:14px; color:var(--muted); line-height:1.7; font-weight:300; margin-bottom:20px; flex:1; }
+.card-tech { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; margin-bottom:18px; }
+.card-tech span { font-size:11px; font-weight:600; letter-spacing:.04em; color:#93c5fd; background:rgba(59,130,246,.08); border:1px solid rgba(59,130,246,.15); padding:3px 9px; border-radius:99px; }
+
+.card-demo-link { display:inline-flex; align-items:center; gap:6px; font-family:var(--font-d); font-size:13px; font-weight:600; color:var(--accent); padding:8px 16px; border-radius:99px; background:rgba(59,130,246,.08); border:1px solid rgba(59,130,246,.2); transition:background .2s, box-shadow .2s; width:fit-content; }
+.card-demo-link:hover { background:rgba(59,130,246,.16); box-shadow:0 4px 16px var(--accent-g); }
+.card-demo-orange { color:var(--orange); background:rgba(249,115,22,.08); border-color:rgba(249,115,22,.2); }
+.card-demo-orange:hover { background:rgba(249,115,22,.16); box-shadow:0 4px 16px var(--orange-g); }
+.card-demo-indigo { color:var(--indigo); background:rgba(99,102,241,.1); border-color:rgba(99,102,241,.22); }
+.card-demo-indigo:hover { background:rgba(99,102,241,.18); box-shadow:0 4px 16px var(--indigo-g); }
+
+/* ═══════════════════════════════════════════════════════════════
+   SKILLS
+═══════════════════════════════════════════════════════════════ */
+.skills { background:var(--bg-surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.skills-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; }
+.skill-card { background:var(--bg-raised); border:1px solid var(--border); border-radius:var(--r); padding:22px 14px; display:flex; flex-direction:column; align-items:center; gap:10px; transition:border-color .25s, transform .25s var(--ease), box-shadow .25s; }
+.skill-card:hover { border-color:var(--border-h); transform:translateY(-3px); box-shadow:0 12px 36px rgba(0,0,0,.3); }
+.skill-icon { width:46px; height:46px; border-radius:11px; display:flex; align-items:center; justify-content:center; padding:10px; }
+.skill-icon svg { width:100%; height:100%; }
+.skill-python { background:rgba(55,118,171,.15); color:#4b9cd3; }
+.skill-flask  { background:rgba(255,255,255,.06); color:var(--muted); }
+.skill-sql    { background:rgba(249,115,22,.12); color:#fb923c; }
+.skill-html   { background:rgba(228,77,38,.12); color:#e4502b; }
+.skill-css    { background:rgba(38,77,228,.12); color:#264de4; }
+.skill-js     { background:rgba(240,219,79,.12); color:#f0db4f; }
+.skill-name  { font-family:var(--font-d); font-size:13px; font-weight:700; color:var(--text); }
+.skill-level { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-weight:500; }
+
+/* ═══════════════════════════════════════════════════════════════
+   CERTIFICATES
+═══════════════════════════════════════════════════════════════ */
+.certs-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.cert-card { display:flex; align-items:center; gap:18px; background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--r); padding:22px; transition:border-color .25s, transform .25s var(--ease); }
+.cert-card:hover { border-color:var(--border-h); transform:translateY(-2px); }
+.cert-sena:hover { border-color:rgba(251,191,36,.3); }
+.cert-cisco:hover { border-color:rgba(4,159,217,.3); }
+.cert-logo { flex-shrink:0; }
+.cert-logo-inner { width:56px; height:56px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-family:var(--font-d); font-weight:800; font-size:14px; }
+.sena-logo { background:rgba(251,191,36,.1); border:1px solid rgba(251,191,36,.2); color:#fbbf24; }
+.cisco-logo { background:rgba(4,159,217,.08); border:1px solid rgba(4,159,217,.15); }
+.cisco-logo svg { width:52px; }
+.cert-body { flex:1; min-width:0; }
+.cert-issuer { font-size:11px; color:var(--muted); font-weight:500; display:block; margin-bottom:4px; }
+.cert-title { font-family:var(--font-d); font-size:15px; font-weight:700; color:var(--text); margin-bottom:6px; }
+.cert-date { font-size:12px; color:var(--dim); margin-bottom:8px; }
+.cert-badge { font-size:10px; font-weight:700; font-family:var(--font-d); letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:99px; }
+.cert-badge-sena  { background:rgba(251,191,36,.1); color:#fbbf24; border:1px solid rgba(251,191,36,.2); }
+.cert-badge-cisco { background:rgba(4,159,217,.1); color:#38bdf8; border:1px solid rgba(4,159,217,.2); }
+
+/* ═══════════════════════════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════════════════════════ */
+.contact { position:relative; overflow:hidden; }
+.contact-bg { position:absolute; inset:0; pointer-events:none; }
+.contact-inner { text-align:center; max-width:700px; margin:0 auto; position:relative; z-index:2; }
+.contact-inner .section-label { justify-content:center; }
+.contact-inner .section-label::before { display:none; }
+.contact-desc { font-size:16px; color:var(--muted); font-weight:300; line-height:1.7; margin-bottom:44px; margin-top:14px; }
+.contact-links { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; max-width:660px; margin:0 auto; }
+.contact-card { display:flex; align-items:center; gap:14px; background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--r); padding:16px 20px; transition:border-color .25s, transform .25s var(--ease), box-shadow .25s; text-align:left; }
+.contact-card:hover { border-color:rgba(59,130,246,.3); transform:translateY(-3px); box-shadow:0 12px 36px rgba(0,0,0,.3); }
+.contact-icon { width:40px; height:40px; background:rgba(59,130,246,.08); border:1px solid rgba(59,130,246,.15); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--accent); flex-shrink:0; }
+.contact-label-text { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--dim); font-weight:600; font-family:var(--font-d); margin-bottom:2px; }
+.contact-value { font-size:13px; font-weight:500; color:var(--muted); transition:color .2s; }
+.contact-card:hover .contact-value { color:var(--text); }
+
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════════ */
+.footer { border-top:1px solid var(--border); padding:24px 0; }
+.footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+.footer-logo { font-family:var(--font-d); font-size:13px; font-weight:700; color:var(--muted); }
+.footer-copy { font-size:12px; color:var(--dim); font-weight:300; }
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════ */
+@media(max-width:1100px) {
+  .skills-grid { grid-template-columns:repeat(3,1fr); }
+  .projects-featured { grid-template-columns:1fr; }
+}
+@media(max-width:900px) {
+  .certs-grid { grid-template-columns:1fr; }
+}
+@media(max-width:768px) {
+  .section { padding:72px 0; }
+  .nav-links,.lang-switcher { display:none; }
+  .hamburger { display:flex; }
+  .hero-title { font-size:clamp(36px,10vw,52px); }
+  .hero-stats { gap:16px; flex-wrap:wrap; }
+  .stat-divider { display:none; }
+  .about-grid { grid-template-columns:1fr; gap:36px; }
+  .projects-featured { grid-template-columns:1fr; }
+  .projects-grid { grid-template-columns:1fr; }
+  .skills-grid { grid-template-columns:repeat(3,1fr); }
+  .contact-links { grid-template-columns:1fr; }
+  .footer-inner { justify-content:center; text-align:center; }
+  .hero-scroll { display:none; }
+}
+@media(max-width:480px) {
+  .hero-actions { flex-direction:column; }
+  .btn { justify-content:center; }
+  .skills-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════════════════════════ */
+.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.service-card { background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--r); padding:30px 26px; transition:border-color .25s, transform .25s var(--ease), box-shadow .25s; }
+.service-card:hover { border-color:var(--border-h); transform:translateY(-4px); box-shadow:0 16px 44px rgba(0,0,0,.35); }
+.service-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; }
+.service-icon-blue   { background:rgba(59,130,246,.1); color:var(--accent); }
+.service-icon-indigo { background:rgba(99,102,241,.12); color:var(--indigo); }
+.service-icon-green  { background:rgba(34,197,94,.1); color:var(--green); }
+.service-icon-purple  { background:rgba(167,139,250,.1); color:var(--accent-alt); }
+.service-icon-orange { background:rgba(249,115,22,.1); color:var(--orange); }
+.service-title { font-family:var(--font-d); font-size:17px; font-weight:700; color:var(--text); margin-bottom:10px; letter-spacing:-.01em; }
+.service-desc { font-size:14px; color:var(--muted); line-height:1.7; font-weight:300; }
+
+/* ═══════════════════════════════════════════════════════════════
+   WHY CHOOSE ME
+═══════════════════════════════════════════════════════════════ */
+.why { background:var(--bg-surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.why-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px 32px; }
+.why-card { display:flex; align-items:flex-start; gap:16px; padding:14px 0; }
+.why-check { width:28px; height:28px; flex-shrink:0; border-radius:50%; background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.3); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
+.why-card h4 { font-family:var(--font-d); font-size:15px; font-weight:700; color:var(--text); margin-bottom:4px; letter-spacing:-.01em; }
+.why-card p { font-size:13.5px; color:var(--muted); font-weight:300; line-height:1.6; }
+
+/* ═══════════════════════════════════════════════════════════════
+   PROCESS
+═══════════════════════════════════════════════════════════════ */
+.process-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.process-step { position:relative; background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--r); padding:28px 22px; }
+.process-num { font-family:var(--font-d); font-size:34px; font-weight:800; color:var(--accent); opacity:.5; margin-bottom:14px; letter-spacing:-.02em; }
+.process-step h4 { font-family:var(--font-d); font-size:16px; font-weight:700; color:var(--text); margin-bottom:8px; }
+.process-step p { font-size:13.5px; color:var(--muted); font-weight:300; line-height:1.65; }
+
+/* ═══════════════════════════════════════════════════════════════
+   MID-PAGE CTA BANNER
+═══════════════════════════════════════════════════════════════ */
+.cta-banner { padding:64px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:linear-gradient(135deg, rgba(59,130,246,.06), rgba(167,139,250,.06)); }
+.cta-banner-inner { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+.cta-banner-inner h3 { font-family:var(--font-d); font-size:clamp(20px,3vw,28px); font-weight:700; letter-spacing:-.01em; max-width:560px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   PROJECT CARD — problem/solution/impact labels
+═══════════════════════════════════════════════════════════════ */
+.card-label { font-family:var(--font-d); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-alt); margin-bottom:4px; margin-top:10px; }
+.card-label-problem { margin-top:0; color:var(--orange); }
+.project-featured .card-desc { margin-bottom:0; }
+
+/* ═══════════════════════════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════════════════════════ */
+.testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.testimonial-card { background:var(--bg-surface); border:1px dashed var(--border-h); border-radius:var(--r); padding:26px; display:flex; flex-direction:column; }
+.testi-quote { font-family:var(--font-d); font-size:40px; font-weight:800; color:var(--dim); line-height:1; margin-bottom:6px; }
+.testi-placeholder { font-size:14px; color:var(--muted); font-style:italic; font-weight:300; line-height:1.7; margin-bottom:20px; flex:1; }
+.testi-author { border-top:1px solid var(--border); padding-top:14px; }
+.testi-name { display:block; font-family:var(--font-d); font-size:13px; font-weight:700; color:var(--muted); }
+.testi-role { display:block; font-size:11px; color:var(--dim); margin-top:2px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   CONTACT — primary CTA button
+═══════════════════════════════════════════════════════════════ */
+.contact-main-cta { margin: 26px 0 44px; font-size:16px; padding:15px 32px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE — NEW SECTIONS
+═══════════════════════════════════════════════════════════════ */
+@media(max-width:1100px) {
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+  .process-steps { grid-template-columns:repeat(2,1fr); }
+  .testimonials-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:768px) {
+  .services-grid { grid-template-columns:1fr; }
+  .why-grid { grid-template-columns:1fr; }
+  .process-steps { grid-template-columns:1fr; }
+  .testimonials-grid { grid-template-columns:1fr; }
+  .cta-banner-inner { flex-direction:column; text-align:center; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <span class="logo-dot"></span>
+      Nicolás
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero"     data-i18n="nav.home">Home</a></li>
+      <li><a href="#services" data-i18n="nav.services">Services</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="#about"    data-i18n="nav.about">About</a></li>
+      <li><a href="#contact"  class="nav-cta" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" data-lang="es">ES</button>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#hero"     class="mobile-link" data-i18n="nav.home">Home</a></li>
+    <li><a href="#services" class="mobile-link" data-i18n="nav.services">Services</a></li>
+    <li><a href="#projects" class="mobile-link" data-i18n="nav.projects">Projects</a></li>
+    <li><a href="#about"    class="mobile-link" data-i18n="nav.about">About</a></li>
+    <li><a href="#contact"  class="mobile-link" data-i18n="nav.contact">Contact</a></li>
+  </ul>
+  <div class="mobile-lang">
+    <button class="lang-btn active" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="es">ES</button>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-badge reveal">
+      <span class="badge-dot"></span>
+      <span data-i18n="hero.badge">Available for new projects</span>
+    </div>
+    <h1 class="hero-title reveal reveal-delay-1" data-i18n="hero.headline">
+      Helping Businesses Grow Through <em>Custom Software &amp; AI</em>
+    </h1>
+    <p class="hero-sub reveal reveal-delay-3" data-i18n="hero.sub">
+      I build modern websites, web applications, automation systems, and AI-powered solutions
+      that help businesses save time, improve operations, and generate more customers.
+    </p>
+    <div class="hero-actions reveal reveal-delay-4">
+      <a href="#contact" class="btn btn-primary">
+        <span data-i18n="hero.cta1">Get a Free Consultation</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#projects" class="btn btn-ghost" data-i18n="hero.cta2">View My Work</a>
+    </div>
+    <div class="hero-stats reveal reveal-delay-5">
+      <div class="stat">
+        <strong>5+</strong>
+        <span data-i18n="hero.stat1">Projects delivered</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <strong>5</strong>
+        <span data-i18n="hero.stat2">Certifications</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <strong>B2–C1</strong>
+        <span data-i18n="hero.stat3">Business English</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span data-i18n="hero.scroll">scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about section" id="about">
+  <div class="container about-grid">
+    <div class="about-left">
+      <div class="section-label reveal" data-i18n="about.label">About</div>
+      <h2 class="section-title reveal reveal-delay-1" data-i18n="about.title">
+        A development partner focused on business outcomes
+      </h2>
+    </div>
+    <div class="about-right">
+      <p class="about-text reveal reveal-delay-2" data-i18n="about.p1">
+        I help small and medium businesses replace manual processes and outdated systems with
+        custom software that actually fits how they operate — from internal management platforms
+        to customer-facing web applications.
+      </p>
+      <p class="about-text reveal reveal-delay-3" data-i18n="about.p2">
+        Every project starts with a business problem, not a piece of technology. I'm a Software
+        Programming Technician (SENA) with Cisco certifications in Python and Cybersecurity,
+        and I combine clean, production-ready code with practical AI and automation to help teams
+        save time, cut costs, and make better decisions — working comfortably with international,
+        English-speaking teams and clients.
+      </p>
+      <div class="about-tags reveal reveal-delay-4">
+        <span class="tag" data-i18n="tag.clean">Clean Code</span>
+        <span class="tag" data-i18n="tag.automation">Business Automation</span>
+        <span class="tag" data-i18n="tag.ai">AI Integration</span>
+        <span class="tag" data-i18n="tag.remote">Remote Collaboration</span>
+        <span class="tag tag-english" data-i18n="tag.english">English B2–C1</span>
+        <span class="tag tag-cisco" data-i18n="tag.cisco">Cisco Certified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services section" id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-i18n="services.label">Services</div>
+      <h2 class="section-title" data-i18n="services.title">How I help your business</h2>
+      <p class="section-desc" data-i18n="services.desc">Practical solutions built around outcomes, not just technology.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon service-icon-blue">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><circle cx="6" cy="6.5" r=".6" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3 class="service-title" data-i18n="service.web.title">Custom Business Websites</h3>
+        <p class="service-desc" data-i18n="service.web.desc">A fast, professional website that builds trust from the first visit and turns visitors into leads — not just a digital brochure.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon service-icon-indigo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        </div>
+        <h3 class="service-title" data-i18n="service.app.title">Custom Web Applications</h3>
+        <p class="service-desc" data-i18n="service.app.desc">Tailor-made platforms — inventory, CRM, internal dashboards — built around your workflow instead of forcing you into someone else's.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon service-icon-green">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-3.5-7.1"/><polyline points="21 3 21 9 15 9"/></svg>
+        </div>
+        <h3 class="service-title" data-i18n="service.auto.title">Business Automation</h3>
+        <p class="service-desc" data-i18n="service.auto.desc">Automate repetitive tasks like reporting, data entry, and notifications, so your team spends time on what actually grows the business.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-4">
+        <div class="service-icon service-icon-purple">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v1a4 4 0 0 0 0 8v1a4 4 0 0 0 8 0v-1a4 4 0 0 0 0-8V6a4 4 0 0 0-4-4z"/></svg>
+        </div>
+        <h3 class="service-title" data-i18n="service.ai.title">AI Integration</h3>
+        <p class="service-desc" data-i18n="service.ai.desc">Practical AI features — forecasting, anomaly detection, smart scoring — that give your business an edge without adding complexity.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-5">
+        <div class="service-icon service-icon-orange">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09c0 .68.39 1.29 1 1.51.63.24 1.35.12 1.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06c-.45.47-.57 1.19-.33 1.82.22.61.83 1 1.51 1H21a2 2 0 010 4h-.09c-.68 0-1.29.39-1.51 1z"/></svg>
+        </div>
+        <h3 class="service-title" data-i18n="service.consult.title">Software Consulting</h3>
+        <p class="service-desc" data-i18n="service.consult.desc">An honest technical assessment of what to build, what to fix, and what to leave alone — before you spend a dollar.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon service-icon-blue">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20l9-5-9-5-9 5 9 5z"/><path d="M12 10L3 5l9-5 9 5-9 5z"/><path d="M3 15l9 5 9-5"/></svg>
+        </div>
+        <h3 class="service-title" data-i18n="service.support.title">Maintenance &amp; Support</h3>
+        <p class="service-desc" data-i18n="service.support.desc">Ongoing updates, monitoring, and improvements, so your software keeps working as your business grows.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE ME ============ -->
+<section class="why section" id="why">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-i18n="why.label">Why Work With Me</div>
+      <h2 class="section-title" data-i18n="why.title">Built for businesses that need to trust their developer</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-check">✓</div>
+        <div><h4 data-i18n="why.comm.title">Fast Communication</h4><p data-i18n="why.comm.desc">Clear updates and quick responses — no chasing for status.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-check">✓</div>
+        <div><h4 data-i18n="why.biz.title">Business-Oriented Solutions</h4><p data-i18n="why.biz.desc">Every technical decision is judged by its return, not its novelty.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-check">✓</div>
+        <div><h4 data-i18n="why.scale.title">Scalable Architecture</h4><p data-i18n="why.scale.desc">Built to handle more users and features without a rewrite.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-4">
+        <div class="why-check">✓</div>
+        <div><h4 data-i18n="why.code.title">High-Quality Code</h4><p data-i18n="why.code.desc">Clean and documented, so any future developer can pick it up easily.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-5">
+        <div class="why-check">✓</div>
+        <div><h4 data-i18n="why.support.title">Long-Term Support</h4><p data-i18n="why.support.desc">I don't disappear after launch — ongoing support is part of the deal.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-check">✓</div>
+        <div><h4 data-i18n="why.perf.title">Performance Optimization</h4><p data-i18n="why.perf.desc">Fast load times and smooth interactions, on any device.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-check">✓</div>
+        <div><h4 data-i18n="why.sec.title">Security Best Practices</h4><p data-i18n="why.sec.desc">Your data and your customers' data protected from day one.</p></div>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-check">✓</div>
+        <div><h4 data-i18n="why.intl.title">Remote-Ready, English-Fluent</h4><p data-i18n="why.intl.desc">Comfortable working directly with international teams and clients.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process section" id="process">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-i18n="process.label">My Process</div>
+      <h2 class="section-title" data-i18n="process.title">A clear path from idea to launch</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal reveal-delay-1">
+        <div class="process-num">01</div>
+        <h4 data-i18n="process.discovery.title">Discovery</h4>
+        <p data-i18n="process.discovery.desc">We talk through your goals, constraints, and current pain points before any code is written.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="process-num">02</div>
+        <h4 data-i18n="process.design.title">Design</h4>
+        <p data-i18n="process.design.desc">I map out the right architecture and user experience for your specific business.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="process-num">03</div>
+        <h4 data-i18n="process.dev.title">Development</h4>
+        <p data-i18n="process.dev.desc">I build in focused, testable increments, with regular check-ins so there are no surprises.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="process-num">04</div>
+        <h4 data-i18n="process.launch.title">Launch &amp; Support</h4>
+        <p data-i18n="process.launch.desc">I deploy your project and stay involved with fixes, updates, and improvements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MID-PAGE CTA ============ -->
+<section class="cta-banner">
+  <div class="container cta-banner-inner reveal">
+    <h3 data-i18n="ctamid.title">Need Software That Actually Solves Problems?</h3>
+    <a href="#contact" class="btn btn-primary" data-i18n="ctamid.btn">Let's Build Something Great</a>
+  </div>
+</section>
+
+<!-- ============ PROYECTOS ============ -->
+<section class="projects section" id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-i18n="projects.label">Projects</div>
+      <h2 class="section-title" data-i18n="projects.title">Real problems, real solutions</h2>
+      <p class="section-desc" data-i18n="projects.desc">Selected projects built end-to-end, with business impact behind every technical decision.</p>
+    </div>
+
+    <div class="featured-label reveal">
+      <span class="feat-line"></span>
+      <span data-i18n="projects.featured">✦ Featured Projects</span>
+      <span class="feat-line"></span>
+    </div>
+
+    <div class="projects-featured reveal">
+
+      <!-- DESTACADO 1: NicoIND -->
+      <article class="project-card project-featured">
+        <div class="feat-glow feat-glow-indigo"></div>
+        <div class="card-header">
+          <div class="card-icon card-icon-ind">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          </div>
+          <div class="card-badges-top">
+            <span class="badge-featured" data-i18n="badge.featured">Featured</span>
+            <span class="badge-live">● Live</span>
+          </div>
+          <div class="card-links">
+            <a href="https://nicoindv2.onrender.com/" class="icon-link" title="Live demo" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a href="https://github.com/nico0708-NR" class="icon-link" title="GitHub" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="card-title">NicoIND</h3>
+        <p class="card-category" data-i18n="proj.ind.cat">Business Intelligence &amp; ERP Platform</p>
+        <p class="card-label card-label-problem" data-i18n="label.problem">Problem</p>
+        <p class="card-desc" data-i18n="proj.ind.problem">Growing businesses often run finance, inventory, HR, and operations in disconnected spreadsheets, making it hard to see the full picture or make fast decisions.</p>
+        <p class="card-label" data-i18n="label.solution">Solution</p>
+        <p class="card-desc" data-i18n="proj.ind.solution">NicoIND centralizes inventory, finance, HR, projects, and industrial engineering (OEE) into a single dashboard, with a built-in Business Intelligence module.</p>
+        <p class="card-label" data-i18n="label.impact">Impact</p>
+        <p class="card-desc" data-i18n="proj.ind.impact">Predictive models for sales forecasting, demand planning, and anomaly detection built with scikit-learn — decision-support tools larger companies pay agencies for.</p>
+        <div class="card-tech">
+          <span>Python</span><span>Flask</span><span>PostgreSQL</span>
+          <span>Pandas</span><span>Scikit-learn</span>
+        </div>
+        <a href="https://nicoindv2.onrender.com/" class="card-demo-link card-demo-indigo" target="_blank" rel="noopener">
+          <span data-i18n="proj.viewdemo">View live demo</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <!-- DESTACADO 2: NicoShield -->
+      <article class="project-card project-featured">
+        <div class="feat-glow"></div>
+        <div class="card-header">
+          <div class="card-icon card-icon-shield">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div class="card-badges-top">
+            <span class="badge-featured" data-i18n="badge.featured">Featured</span>
+            <span class="badge-live">● Live</span>
+          </div>
+          <div class="card-links">
+            <a href="https://nicoshieldfinal.onrender.com/" class="icon-link" title="Live demo" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a href="https://github.com/nico0708-NR" class="icon-link" title="GitHub" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="card-title">NicoShield</h3>
+        <p class="card-category" data-i18n="proj.shield.cat">Cybersecurity &amp; Risk Monitoring Platform</p>
+        <p class="card-label card-label-problem" data-i18n="label.problem">Problem</p>
+        <p class="card-desc" data-i18n="proj.shield.problem">Many small businesses have no visibility into basic security risks — weak passwords, phishing exposure, open ports — until something goes wrong.</p>
+        <p class="card-label" data-i18n="label.solution">Solution</p>
+        <p class="card-desc" data-i18n="proj.shield.solution">NicoShield gives teams a real-time security dashboard with password analysis, phishing detection, port scanning, and hash analysis, behind proper authentication.</p>
+        <p class="card-label" data-i18n="label.impact">Impact</p>
+        <p class="card-desc" data-i18n="proj.shield.impact">Turns security from a blind spot into something a non-technical team can monitor and act on daily.</p>
+        <div class="card-tech">
+          <span>Python</span><span>Flask</span><span>SQLAlchemy</span>
+          <span>SQLite</span><span>JavaScript</span><span>CSS3</span>
+        </div>
+        <a href="https://nicoshieldfinal.onrender.com/" class="card-demo-link" target="_blank" rel="noopener">
+          <span data-i18n="proj.viewdemo">View live demo</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <!-- DESTACADO 3: ShopForge -->
+      <article class="project-card project-featured">
+        <div class="feat-glow feat-glow-orange"></div>
+        <div class="card-header">
+          <div class="card-icon card-icon-shop">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </div>
+          <div class="card-badges-top">
+            <span class="badge-featured" data-i18n="badge.featured">Featured</span>
+            <span class="badge-live">● Live</span>
+          </div>
+          <div class="card-links">
+            <a href="https://shopforge-vrau.onrender.com/" class="icon-link" title="Live demo" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a href="https://github.com/nico0708-NR" class="icon-link" title="GitHub" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="card-title">ShopForge</h3>
+        <p class="card-category" data-i18n="proj.shop.cat">E-Commerce Platform</p>
+        <p class="card-label card-label-problem" data-i18n="label.problem">Problem</p>
+        <p class="card-desc" data-i18n="proj.shop.problem">Off-the-shelf store builders are fast to launch but expensive to customize, often locking businesses into someone else's limitations.</p>
+        <p class="card-label" data-i18n="label.solution">Solution</p>
+        <p class="card-desc" data-i18n="proj.shop.solution">ShopForge is a fully custom e-commerce platform with dynamic catalog management, cart, user authentication, and an admin panel for products and orders.</p>
+        <p class="card-label" data-i18n="label.impact">Impact</p>
+        <p class="card-desc" data-i18n="proj.shop.impact">Gives a business full ownership of its storefront and checkout experience, with no monthly platform fees or plugin lock-in.</p>
+        <div class="card-tech">
+          <span>Flask</span><span>Jinja2</span><span>SQLite</span>
+          <span>JavaScript</span><span>CSS3</span>
+        </div>
+        <a href="https://shopforge-vrau.onrender.com/" class="card-demo-link card-demo-orange" target="_blank" rel="noopener">
+          <span data-i18n="proj.viewdemo">View live demo</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+    </div>
+
+    <div class="featured-label reveal" style="margin-top: 48px;">
+      <span class="feat-line"></span>
+      <span data-i18n="projects.other">Other projects</span>
+      <span class="feat-line"></span>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- Inventario Brutal Food -->
+      <article class="project-card reveal reveal-delay-1">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 10h2l1 2 2-5 1 3h3"/></svg>
+          </div>
+          <div class="card-links">
+            <a href="https://inventario-brutal-fooda.onrender.com" class="icon-link" title="Demo" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a href="https://github.com/nico0708-NR" class="icon-link" title="GitHub" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="card-title">Inventario Brutal Food</h3>
+        <p class="card-category" data-i18n="proj.inv.cat">Inventory Management — Food Sector</p>
+        <p class="card-desc" data-i18n="proj.inv.desc">Stock control, low-stock alerts, and reporting built specifically for food businesses, where expiration and waste tracking matter.</p>
+        <div class="card-tech"><span>Python</span><span>Flask</span><span>SQLAlchemy</span><span>PostgreSQL</span></div>
+      </article>
+
+      <!-- InventarioNR -->
+      <article class="project-card reveal reveal-delay-2">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><path d="M2 20h20"/></svg>
+          </div>
+          <div class="card-links">
+            <a href="https://inventarionr.onrender.com" class="icon-link" title="Demo" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a href="https://github.com/nico0708-NR" class="icon-link" title="GitHub" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3 class="card-title">InventarioNR</h3>
+        <p class="card-category" data-i18n="proj.inr.cat">Sales Analytics Dashboard</p>
+        <p class="card-desc" data-i18n="proj.inr.desc">Interactive KPI dashboards and exportable reports that turn raw sales data into decisions, without needing a data analyst on staff.</p>
+        <div class="card-tech"><span>Python</span><span>Flask</span><span>Chart.js</span><span>SQL</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="skills section" id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-i18n="skills.label">Tech Stack</div>
+      <h2 class="section-title" data-i18n="skills.title">Technologies I work with</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-icon skill-python">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.26-.02.21-.01h5.77v-.37h-5.5l-.01-1.08.03-.86.1-.68.18-.54.25-.42.32-.33.36-.26.4-.2.41-.16.41-.12.4-.1.38-.08.36-.07.33-.06.3-.05.26-.04.22-.04.18-.03.15-.03.11-.02.09-.02.07-.01.05-.01.03-.01.02V1.03l-.01-.23.02-.18.05-.14.09-.11.12-.08.14-.06.16-.04.17-.03h.17l.16.02.15.03.13.04.12.06.1.08.09.1.07.12.05.14.03.17.02.19.01.22V.18zM9.8 23.82l-.9-.2-.73-.26-.59-.3-.45-.32-.34-.34-.25-.34-.16-.33-.1-.3-.04-.26-.02-.2.01-.13v-5.5l.05-.63.13-.55.21-.46.26-.38.3-.31.33-.25.35-.19.35-.14.33-.1.3-.07.26-.04.21-.02h6.7l.69-.05.59-.14.5-.22.41-.27.33-.32.27-.35.2-.36.15-.37.1-.35.07-.32.04-.27.02-.21v-3.06h3.35l.21.03.28.07.32.12.35.18.36.26.36.36.35.46.32.59.28.73.21.88.14 1.05.05 1.23-.06 1.22-.16 1.04-.24.87-.32.71-.36.57-.4.44-.42.33-.42.24-.4.16-.36.1-.32.05-.26.02-.21.01H9.8v.37h5.5l.01 1.08-.03.86-.1.68-.18.54-.25.42-.32.33-.36.26-.4.2-.41.16-.41.12-.4.1-.38.08-.36.07-.33.06-.3.05-.26.04-.22.04-.18.03-.15.03-.11.02-.09.02-.07.01-.05.01-.03.01-.02V23.03l.01.23-.02.18-.05.14-.09.11-.12.08-.14.06-.16.04-.17.03h-.17l-.16-.02z"/></svg>
+        </div>
+        <span class="skill-name">Python</span>
+        <span class="skill-level" data-i18n="skill.advanced">Advanced</span>
+      </div>
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-icon skill-flask">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.672 0C7.11 0 6.627.184 6.25.523c-.38.343-.587.83-.587 1.387 0 .362.09.7.265.996.098.168.209.311.325.434L2.5 11.523A5.963 5.963 0 0 0 2 14c0 3.314 2.686 6 6 6s6-2.686 6-6c0-.87-.183-1.698-.511-2.447l-3.855-9.18c.124-.133.227-.282.316-.46.157-.31.238-.662.238-1.026C10.188.841 9.347 0 8.328 0H7.672z"/><circle cx="18" cy="5" r="1.5"/><circle cx="21" cy="9" r="1"/><circle cx="16" cy="10" r="1"/></svg>
+        </div>
+        <span class="skill-name">Flask</span>
+        <span class="skill-level" data-i18n="skill.advanced">Advanced</span>
+      </div>
+      <div class="skill-card reveal reveal-delay-3">
+        <div class="skill-icon skill-sql">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v4c0 1.657 3.582 3 8 3s8-1.343 8-3V5"/><path d="M4 13v4c0 1.657 3.582 3 8 3s8-1.343 8-3v-4"/></svg>
+        </div>
+        <span class="skill-name">SQL</span>
+        <span class="skill-level" data-i18n="skill.intermediate">Intermediate</span>
+      </div>
+      <div class="skill-card reveal reveal-delay-4">
+        <div class="skill-icon skill-html">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>
+        </div>
+        <span class="skill-name">HTML5</span>
+        <span class="skill-level" data-i18n="skill.advanced">Advanced</span>
+      </div>
+      <div class="skill-card reveal reveal-delay-5">
+        <div class="skill-icon skill-css">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414v-.001z"/></svg>
+        </div>
+        <span class="skill-name">CSS3</span>
+        <span class="skill-level" data-i18n="skill.advanced">Advanced</span>
+      </div>
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-icon skill-js">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>
+        </div>
+        <span class="skill-name">JavaScript</span>
+        <span class="skill-level" data-i18n="skill.intermediate">Intermediate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials section" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-i18n="testi.label">Testimonials</div>
+      <h2 class="section-title" data-i18n="testi.title">What clients are saying</h2>
+      <p class="section-desc" data-i18n="testi.desc">I'm currently onboarding my first pilot clients — real testimonials will replace these shortly.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testi-quote">"</div>
+        <p class="testi-placeholder" data-i18n="testi.placeholder">Client testimonial coming soon.</p>
+        <div class="testi-author">
+          <span class="testi-name" data-i18n="testi.name1">[Client Name]</span>
+          <span class="testi-role" data-i18n="testi.role1">Pilot Program · [Company]</span>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testi-quote">"</div>
+        <p class="testi-placeholder" data-i18n="testi.placeholder">Client testimonial coming soon.</p>
+        <div class="testi-author">
+          <span class="testi-name" data-i18n="testi.name2">[Client Name]</span>
+          <span class="testi-role" data-i18n="testi.role2">Pilot Program · [Company]</span>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testi-quote">"</div>
+        <p class="testi-placeholder" data-i18n="testi.placeholder">Client testimonial coming soon.</p>
+        <div class="testi-author">
+          <span class="testi-name" data-i18n="testi.name3">[Client Name]</span>
+          <span class="testi-role" data-i18n="testi.role3">Pilot Program · [Company]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICADOS ============ -->
+<section class="certs section" id="certs">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-i18n="certs.label">Education &amp; Certificates</div>
+      <h2 class="section-title" data-i18n="certs.title">Verified credentials</h2>
+      <p class="section-desc" data-i18n="certs.desc">Official credentials issued by internationally recognized institutions.</p>
+    </div>
+    <div class="certs-grid">
+
+      <div class="cert-card cert-sena reveal reveal-delay-1">
+        <div class="cert-logo">
+          <div class="cert-logo-inner sena-logo">SENA</div>
+        </div>
+        <div class="cert-body">
+          <span class="cert-issuer" data-i18n="cert.sena.issuer">National Learning Service (SENA) · Colombia</span>
+          <h3 class="cert-title" data-i18n="cert.sena.title">Software Programming Technician</h3>
+          <p class="cert-date">Feb 27, 2026</p>
+          <span class="cert-badge cert-badge-sena" data-i18n="cert.verified">Verified</span>
+        </div>
+      </div>
+
+      <div class="cert-card cert-cisco reveal reveal-delay-2">
+        <div class="cert-logo">
+          <div class="cert-logo-inner cisco-logo">
+            <svg viewBox="0 0 80 30" fill="none"><text x="0" y="24" font-family="Arial" font-weight="bold" font-size="22" fill="#049fd9">cisco</text></svg>
+          </div>
+        </div>
+        <div class="cert-body">
+          <span class="cert-issuer">Cisco Networking Academy · Python Institute</span>
+          <h3 class="cert-title">Python Essentials 1</h3>
+          <p class="cert-date">Jun 5, 2026</p>
+          <span class="cert-badge cert-badge-cisco" data-i18n="cert.verified">Verified</span>
+        </div>
+      </div>
+
+      <div class="cert-card cert-cisco reveal reveal-delay-3">
+        <div class="cert-logo">
+          <div class="cert-logo-inner cisco-logo">
+            <svg viewBox="0 0 80 30" fill="none"><text x="0" y="24" font-family="Arial" font-weight="bold" font-size="22" fill="#049fd9">cisco</text></svg>
+          </div>
+        </div>
+        <div class="cert-body">
+          <span class="cert-issuer">Cisco Networking Academy · Python Institute</span>
+          <h3 class="cert-title">Python Essentials 2</h3>
+          <p class="cert-date">Jun 6, 2026</p>
+          <span class="cert-badge cert-badge-cisco" data-i18n="cert.verified">Verified</span>
+        </div>
+      </div>
+
+      <div class="cert-card cert-cisco reveal reveal-delay-4">
+        <div class="cert-logo">
+          <div class="cert-logo-inner cisco-logo">
+            <svg viewBox="0 0 80 30" fill="none"><text x="0" y="24" font-family="Arial" font-weight="bold" font-size="22" fill="#049fd9">cisco</text></svg>
+          </div>
+        </div>
+        <div class="cert-body">
+          <span class="cert-issuer">Cisco Networking Academy</span>
+          <h3 class="cert-title" data-i18n="cert.cyber.title">Introduction to Cybersecurity</h3>
+          <p class="cert-date">Jun 6, 2026</p>
+          <span class="cert-badge cert-badge-cisco" data-i18n="cert.verified">Verified</span>
+        </div>
+      </div>
+
+      <div class="cert-card cert-sena reveal reveal-delay-5">
+        <div class="cert-logo">
+          <div class="cert-logo-inner sena-logo">SENA</div>
+        </div>
+        <div class="cert-body">
+          <span class="cert-issuer">National Learning Service (SENA) · Colombia</span>
+          <h3 class="cert-title" data-i18n="cert.admin.title">Customer Service in Administrative Processes</h3>
+          <p class="cert-date">2026</p>
+          <span class="cert-badge cert-badge-sena" data-i18n="cert.verified">Verified</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contact section" id="contact">
+  <div class="contact-bg">
+    <div class="hero-glow glow-3"></div>
+  </div>
+  <div class="container">
+    <div class="contact-inner reveal">
+      <div class="section-label" data-i18n="contact.label">Contact</div>
+      <h2 class="section-title" data-i18n="contact.title">Ready to Modernize Your Business?</h2>
+      <p class="contact-desc" data-i18n="contact.desc">
+        Tell me about your business and what's slowing it down. I'll reply within 24 hours with practical next steps — no obligation.
+      </p>
+      <a href="mailto:nicorodricues@gmail.com?subject=Free%20Consultation%20Request" class="btn btn-primary contact-main-cta" data-i18n="contact.cta">Book a Free Consultation</a>
+      <div class="contact-links">
+        <a href="mailto:nicorodricues@gmail.com" class="contact-card reveal reveal-delay-1">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <span class="contact-label-text">Email</span>
+            <span class="contact-value">nicorodricues@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://wa.me/573219328138" target="_blank" rel="noopener" class="contact-card reveal reveal-delay-2">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <div>
+            <span class="contact-label-text">WhatsApp</span>
+            <span class="contact-value">+57 321 932 8138</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/nicol%C3%A1s-rodr%C3%ADguez-03a424387" target="_blank" rel="noopener" class="contact-card reveal reveal-delay-3">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          <div>
+            <span class="contact-label-text">LinkedIn</span>
+            <span class="contact-value">Nicolas Rodriguez</span>
+          </div>
+        </a>
+        <a href="https://github.com/nico0708-NR" target="_blank" rel="noopener" class="contact-card reveal reveal-delay-4">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </div>
+          <div>
+            <span class="contact-label-text">Code Portfolio</span>
+            <span class="contact-value">nico0708-NR</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="footer-logo" data-i18n="footer.logo">Nicolás Rodríguez · Custom Software &amp; AI Solutions</span>
+    <span class="footer-copy">© 2026 · SENA · Cisco Certified</span>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   Nicolás — script.js
+   • Scroll reveal · Navbar scroll · Mobile menu
+   • Bilingual i18n (EN default / ES)
+═══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var i18n = {
+    en: {
+      'nav.home':'Home', 'nav.services':'Services', 'nav.projects':'Projects', 'nav.about':'About', 'nav.contact':'Contact',
+      'hero.badge':'Available for new projects',
+      'hero.headline':'Helping Businesses Grow Through <em>Custom Software &amp; AI</em>',
+      'hero.sub':'I build modern websites, web applications, automation systems, and AI-powered solutions that help businesses save time, improve operations, and generate more customers.',
+      'hero.cta1':'Get a Free Consultation', 'hero.cta2':'View My Work',
+      'hero.stat1':'Projects delivered', 'hero.stat2':'Certifications', 'hero.stat3':'Business English',
+      'hero.scroll':'scroll',
+      'about.label':'About',
+      'about.title':'A development partner focused on business outcomes',
+      'about.p1':"I help small and medium businesses replace manual processes and outdated systems with custom software that actually fits how they operate — from internal management platforms to customer-facing web applications.",
+      'about.p2':"Every project starts with a business problem, not a piece of technology. I'm a Software Programming Technician (SENA) with Cisco certifications in Python and Cybersecurity, and I combine clean, production-ready code with practical AI and automation to help teams save time, cut costs, and make better decisions — working comfortably with international, English-speaking teams and clients.",
+      'tag.clean':'Clean Code', 'tag.automation':'Business Automation', 'tag.ai':'AI Integration',
+      'tag.remote':'Remote Collaboration', 'tag.english':'English B2–C1', 'tag.cisco':'Cisco Certified',
+      'services.label':'Services', 'services.title':'How I help your business',
+      'services.desc':'Practical solutions built around outcomes, not just technology.',
+      'service.web.title':'Custom Business Websites',
+      'service.web.desc':'A fast, professional website that builds trust from the first visit and turns visitors into leads — not just a digital brochure.',
+      'service.app.title':'Custom Web Applications',
+      'service.app.desc':"Tailor-made platforms — inventory, CRM, internal dashboards — built around your workflow instead of forcing you into someone else's.",
+      'service.auto.title':'Business Automation',
+      'service.auto.desc':'Automate repetitive tasks like reporting, data entry, and notifications, so your team spends time on what actually grows the business.',
+      'service.ai.title':'AI Integration',
+      'service.ai.desc':'Practical AI features — forecasting, anomaly detection, smart scoring — that give your business an edge without adding complexity.',
+      'service.consult.title':'Software Consulting',
+      'service.consult.desc':'An honest technical assessment of what to build, what to fix, and what to leave alone — before you spend a dollar.',
+      'service.support.title':'Maintenance &amp; Support',
+      'service.support.desc':'Ongoing updates, monitoring, and improvements, so your software keeps working as your business grows.',
+      'why.label':'Why Work With Me', 'why.title':'Built for businesses that need to trust their developer',
+      'why.comm.title':'Fast Communication', 'why.comm.desc':'Clear updates and quick responses — no chasing for status.',
+      'why.biz.title':'Business-Oriented Solutions', 'why.biz.desc':'Every technical decision is judged by its return, not its novelty.',
+      'why.scale.title':'Scalable Architecture', 'why.scale.desc':'Built to handle more users and features without a rewrite.',
+      'why.code.title':'High-Quality Code', 'why.code.desc':'Clean and documented, so any future developer can pick it up easily.',
+      'why.support.title':'Long-Term Support', 'why.support.desc':"I don't disappear after launch — ongoing support is part of the deal.",
+      'why.perf.title':'Performance Optimization', 'why.perf.desc':'Fast load times and smooth interactions, on any device.',
+      'why.sec.title':'Security Best Practices', 'why.sec.desc':"Your data and your customers' data protected from day one.",
+      'why.intl.title':'Remote-Ready, English-Fluent', 'why.intl.desc':'Comfortable working directly with international teams and clients.',
+      'process.label':'My Process', 'process.title':'A clear path from idea to launch',
+      'process.discovery.title':'Discovery', 'process.discovery.desc':'We talk through your goals, constraints, and current pain points before any code is written.',
+      'process.design.title':'Design', 'process.design.desc':'I map out the right architecture and user experience for your specific business.',
+      'process.dev.title':'Development', 'process.dev.desc':'I build in focused, testable increments, with regular check-ins so there are no surprises.',
+      'process.launch.title':'Launch &amp; Support', 'process.launch.desc':'I deploy your project and stay involved with fixes, updates, and improvements.',
+      'ctamid.title':'Need Software That Actually Solves Problems?', 'ctamid.btn':"Let's Build Something Great",
+      'projects.label':'Projects', 'projects.title':'Real problems, real solutions',
+      'projects.desc':'Selected projects built end-to-end, with business impact behind every technical decision.',
+      'projects.featured':'✦ Featured Projects', 'projects.other':'Other projects',
+      'badge.featured':'Featured',
+      'label.problem':'Problem', 'label.solution':'Solution', 'label.impact':'Impact',
+      'proj.ind.cat':'Business Intelligence &amp; ERP Platform',
+      'proj.ind.problem':'Growing businesses often run finance, inventory, HR, and operations in disconnected spreadsheets, making it hard to see the full picture or make fast decisions.',
+      'proj.ind.solution':'NicoIND centralizes inventory, finance, HR, projects, and industrial engineering (OEE) into a single dashboard, with a built-in Business Intelligence module.',
+      'proj.ind.impact':'Predictive models for sales forecasting, demand planning, and anomaly detection built with scikit-learn — decision-support tools larger companies pay agencies for.',
+      'proj.shield.cat':'Cybersecurity &amp; Risk Monitoring Platform',
+      'proj.shield.problem':'Many small businesses have no visibility into basic security risks — weak passwords, phishing exposure, open ports — until something goes wrong.',
+      'proj.shield.solution':'NicoShield gives teams a real-time security dashboard with password analysis, phishing detection, port scanning, and hash analysis, behind proper authentication.',
+      'proj.shield.impact':'Turns security from a blind spot into something a non-technical team can monitor and act on daily.',
+      'proj.shop.cat':'E-Commerce Platform',
+      'proj.shop.problem':"Off-the-shelf store builders are fast to launch but expensive to customize, often locking businesses into someone else's limitations.",
+      'proj.shop.solution':'ShopForge is a fully custom e-commerce platform with dynamic catalog management, cart, user authentication, and an admin panel for products and orders.',
+      'proj.shop.impact':'Gives a business full ownership of its storefront and checkout experience, with no monthly platform fees or plugin lock-in.',
+      'proj.inv.cat':'Inventory Management — Food Sector',
+      'proj.inv.desc':'Stock control, low-stock alerts, and reporting built specifically for food businesses, where expiration and waste tracking matter.',
+      'proj.inr.cat':'Sales Analytics Dashboard',
+      'proj.inr.desc':'Interactive KPI dashboards and exportable reports that turn raw sales data into decisions, without needing a data analyst on staff.',
+      'proj.viewdemo':'View live demo',
+      'skills.label':'Tech Stack', 'skills.title':'Technologies I work with',
+      'skill.advanced':'Advanced', 'skill.intermediate':'Intermediate',
+      'testi.label':'Testimonials', 'testi.title':'What clients are saying',
+      'testi.desc':"I'm currently onboarding my first pilot clients — real testimonials will replace these shortly.",
+      'testi.placeholder':'Client testimonial coming soon.',
+      'testi.name1':'[Client Name]', 'testi.role1':'Pilot Program · [Company]',
+      'testi.name2':'[Client Name]', 'testi.role2':'Pilot Program · [Company]',
+      'testi.name3':'[Client Name]', 'testi.role3':'Pilot Program · [Company]',
+      'certs.label':'Education & Certificates', 'certs.title':'Verified credentials',
+      'certs.desc':'Official credentials issued by internationally recognized institutions.',
+      'cert.sena.issuer':'National Learning Service (SENA) · Colombia',
+      'cert.sena.title':'Software Programming Technician',
+      'cert.cyber.title':'Introduction to Cybersecurity',
+      'cert.admin.title':'Customer Service in Administrative Processes',
+      'cert.verified':'Verified',
+      'contact.label':'Contact', 'contact.title':'Ready to Modernize Your Business?',
+      'contact.desc':"Tell me about your business and what's slowing it down. I'll reply within 24 hours with practical next steps — no obligation.",
+      'contact.cta':'Book a Free Consultation',
+      'footer.logo':'Nicolás Rodríguez · Custom Software &amp; AI Solutions',
+    },
+    es: {
+      'nav.home':'Inicio', 'nav.services':'Servicios', 'nav.projects':'Proyectos', 'nav.about':'Sobre mí', 'nav.contact':'Contacto',
+      'hero.badge':'Disponible para nuevos proyectos',
+      'hero.headline':'Ayudo a las Empresas a Crecer con <em>Software a la Medida e IA</em>',
+      'hero.sub':'Construyo sitios web modernos, aplicaciones web, sistemas de automatización y soluciones con inteligencia artificial que ayudan a las empresas a ahorrar tiempo, mejorar sus operaciones y conseguir más clientes.',
+      'hero.cta1':'Solicita una Consultoría Gratis', 'hero.cta2':'Ver mi Trabajo',
+      'hero.stat1':'Proyectos entregados', 'hero.stat2':'Certificados', 'hero.stat3':'Inglés de negocios',
+      'hero.scroll':'scroll',
+      'about.label':'Sobre mí',
+      'about.title':'Un socio de desarrollo enfocado en resultados de negocio',
+      'about.p1':'Ayudo a pequeñas y medianas empresas a reemplazar procesos manuales y sistemas obsoletos con software a la medida que realmente se ajusta a su forma de operar — desde plataformas internas de gestión hasta aplicaciones web para sus clientes.',
+      'about.p2':'Cada proyecto empieza con un problema de negocio, no con una tecnología. Soy Técnico en Programación de Software (SENA) con certificaciones de Cisco en Python y Ciberseguridad, y combino código limpio y listo para producción con IA y automatización prácticas para ayudar a los equipos a ahorrar tiempo, reducir costos y tomar mejores decisiones — trabajando con comodidad con equipos y clientes internacionales de habla inglesa.',
+      'tag.clean':'Código limpio', 'tag.automation':'Automatización de negocios', 'tag.ai':'Integración de IA',
+      'tag.remote':'Trabajo remoto', 'tag.english':'Inglés B2–C1', 'tag.cisco':'Certificado Cisco',
+      'services.label':'Servicios', 'services.title':'Cómo ayudo a tu empresa',
+      'services.desc':'Soluciones prácticas enfocadas en resultados, no solo en tecnología.',
+      'service.web.title':'Sitios Web para Empresas',
+      'service.web.desc':'Un sitio web rápido y profesional que genera confianza desde la primera visita y convierte visitantes en clientes potenciales — no solo un folleto digital.',
+      'service.app.title':'Aplicaciones Web a la Medida',
+      'service.app.desc':'Plataformas hechas a la medida — inventarios, CRM, paneles internos — construidas alrededor de tu forma de trabajar, en lugar de obligarte a adaptarte a otra.',
+      'service.auto.title':'Automatización de Procesos',
+      'service.auto.desc':'Automatizo tareas repetitivas como reportes, captura de datos y notificaciones, para que tu equipo dedique tiempo a lo que realmente hace crecer el negocio.',
+      'service.ai.title':'Integración de IA',
+      'service.ai.desc':'Funciones prácticas de IA — pronósticos, detección de anomalías, puntuación inteligente — que le dan una ventaja a tu negocio sin añadir complejidad.',
+      'service.consult.title':'Consultoría de Software',
+      'service.consult.desc':'Una evaluación técnica honesta de qué construir, qué corregir y qué dejar como está, antes de invertir un solo peso.',
+      'service.support.title':'Mantenimiento y Soporte',
+      'service.support.desc':'Actualizaciones, monitoreo y mejoras continuas, para que tu software siga funcionando a medida que tu empresa crece.',
+      'why.label':'Por Qué Trabajar Conmigo', 'why.title':'Pensado para empresas que necesitan confiar en su desarrollador',
+      'why.comm.title':'Comunicación Rápida', 'why.comm.desc':'Actualizaciones claras y respuestas rápidas — sin tener que perseguir el estado del proyecto.',
+      'why.biz.title':'Soluciones Orientadas al Negocio', 'why.biz.desc':'Cada decisión técnica se evalúa por su retorno, no por su novedad.',
+      'why.scale.title':'Arquitectura Escalable', 'why.scale.desc':'Construida para soportar más usuarios y funciones sin tener que reescribirla.',
+      'why.code.title':'Código de Alta Calidad', 'why.code.desc':'Limpio y documentado, para que cualquier futuro desarrollador pueda continuarlo fácilmente.',
+      'why.support.title':'Soporte a Largo Plazo', 'why.support.desc':'No desaparezco después del lanzamiento — el soporte continuo es parte del trato.',
+      'why.perf.title':'Optimización de Rendimiento', 'why.perf.desc':'Tiempos de carga rápidos e interacciones fluidas, en cualquier dispositivo.',
+      'why.sec.title':'Buenas Prácticas de Seguridad', 'why.sec.desc':'Tus datos y los de tus clientes protegidos desde el primer día.',
+      'why.intl.title':'Listo para Trabajo Remoto e Inglés Fluido', 'why.intl.desc':'Cómodo trabajando directamente con equipos y clientes internacionales.',
+      'process.label':'Mi Proceso', 'process.title':'Un camino claro desde la idea hasta el lanzamiento',
+      'process.discovery.title':'Descubrimiento', 'process.discovery.desc':'Conversamos sobre tus objetivos, restricciones y problemas actuales antes de escribir una sola línea de código.',
+      'process.design.title':'Diseño', 'process.design.desc':'Defino la arquitectura y la experiencia de usuario adecuadas para tu negocio en particular.',
+      'process.dev.title':'Desarrollo', 'process.dev.desc':'Construyo en incrementos enfocados y verificables, con revisiones frecuentes para que no haya sorpresas.',
+      'process.launch.title':'Lanzamiento y Soporte', 'process.launch.desc':'Despliego tu proyecto y me mantengo involucrado con correcciones, actualizaciones y mejoras.',
+      'ctamid.title':'¿Necesitas un Software que Realmente Resuelva Problemas?', 'ctamid.btn':'Construyamos Algo Grande',
+      'projects.label':'Proyectos', 'projects.title':'Problemas reales, soluciones reales',
+      'projects.desc':'Proyectos seleccionados, desarrollados de principio a fin, con impacto de negocio detrás de cada decisión técnica.',
+      'projects.featured':'✦ Proyectos Destacados', 'projects.other':'Otros proyectos',
+      'badge.featured':'Destacado',
+      'label.problem':'Problema', 'label.solution':'Solución', 'label.impact':'Impacto',
+      'proj.ind.cat':'Plataforma de Inteligencia Empresarial y ERP',
+      'proj.ind.problem':'Las empresas en crecimiento suelen manejar finanzas, inventario, RR. HH. y operaciones en hojas de cálculo desconectadas, lo que dificulta ver el panorama completo o tomar decisiones rápidas.',
+      'proj.ind.solution':'NicoIND centraliza inventario, finanzas, RR. HH., proyectos e ingeniería industrial (OEE) en un solo panel, con un módulo de Business Intelligence incorporado.',
+      'proj.ind.impact':'Modelos predictivos para pronóstico de ventas, demanda y detección de anomalías con scikit-learn — el tipo de herramientas que empresas grandes pagan a agencias por desarrollar.',
+      'proj.shield.cat':'Plataforma de Ciberseguridad y Monitoreo de Riesgos',
+      'proj.shield.problem':'Muchas pequeñas empresas no tienen visibilidad de riesgos básicos de seguridad — contraseñas débiles, exposición a phishing, puertos abiertos — hasta que algo sale mal.',
+      'proj.shield.solution':'NicoShield ofrece a los equipos un panel de seguridad en tiempo real con análisis de contraseñas, detección de phishing, escaneo de puertos y análisis de hashes, con autenticación adecuada.',
+      'proj.shield.impact':'Convierte la seguridad de un punto ciego en algo que un equipo no técnico puede monitorear y gestionar día a día.',
+      'proj.shop.cat':'Plataforma de Comercio Electrónico',
+      'proj.shop.problem':'Los constructores de tiendas prediseñados son rápidos de lanzar pero costosos de personalizar, y suelen limitar a las empresas a las reglas de otra plataforma.',
+      'proj.shop.solution':'ShopForge es una plataforma de comercio electrónico totalmente personalizada, con catálogo dinámico, carrito, autenticación de usuarios y un panel de administración para productos y pedidos.',
+      'proj.shop.impact':'Le da a una empresa control total sobre su tienda y su proceso de pago, sin cuotas mensuales de plataforma ni dependencia de plugins.',
+      'proj.inv.cat':'Gestión de Inventario — Sector Alimentario',
+      'proj.inv.desc':'Control de stock, alertas de bajo inventario y reportes diseñados específicamente para negocios de alimentos, donde el control de vencimientos y mermas es clave.',
+      'proj.inr.cat':'Dashboard de Analítica de Ventas',
+      'proj.inr.desc':'Paneles de KPI interactivos y reportes exportables que convierten datos de ventas en decisiones, sin necesidad de un analista de datos en el equipo.',
+      'proj.viewdemo':'Ver demo en vivo',
+      'skills.label':'Stack Técnico', 'skills.title':'Tecnologías que domino',
+      'skill.advanced':'Avanzado', 'skill.intermediate':'Intermedio',
+      'testi.label':'Testimonios', 'testi.title':'Lo que dicen los clientes',
+      'testi.desc':'Actualmente estoy incorporando a mis primeros clientes piloto — pronto estos espacios tendrán testimonios reales.',
+      'testi.placeholder':'Testimonio de cliente próximamente.',
+      'testi.name1':'[Nombre del cliente]', 'testi.role1':'Programa piloto · [Empresa]',
+      'testi.name2':'[Nombre del cliente]', 'testi.role2':'Programa piloto · [Empresa]',
+      'testi.name3':'[Nombre del cliente]', 'testi.role3':'Programa piloto · [Empresa]',
+      'certs.label':'Educación y Certificados', 'certs.title':'Formación verificada',
+      'certs.desc':'Credenciales oficiales emitidas por instituciones reconocidas internacionalmente.',
+      'cert.sena.issuer':'Servicio Nacional de Aprendizaje (SENA) · Colombia',
+      'cert.sena.title':'Técnico en Programación de Software',
+      'cert.cyber.title':'Introducción a la Ciberseguridad',
+      'cert.admin.title':'Atención al Cliente en Procesos Administrativos',
+      'cert.verified':'Verificado',
+      'contact.label':'Contacto', 'contact.title':'¿Listo para Modernizar tu Empresa?',
+      'contact.desc':'Cuéntame sobre tu empresa y qué la está frenando. Te responderé en menos de 24 horas con próximos pasos concretos — sin compromiso.',
+      'contact.cta':'Agenda una Consultoría Gratis',
+      'footer.logo':'Nicolás Rodríguez · Software a la Medida y Soluciones con IA',
+    }
+  };
+
+  function applyLang(lang) {
+    if (!i18n[lang]) return;
+    document.documentElement.setAttribute('lang', lang === 'es' ? 'es' : 'en');
+    document.documentElement.setAttribute('data-lang', lang);
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      var val = i18n[lang][key];
+      if (val !== undefined) { el.innerHTML = val; }
+    });
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem('ns-lang', lang); } catch(e) {}
+  }
+
+  function bindLangBtns() {
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() { applyLang(this.getAttribute('data-lang')); });
+    });
+  }
+
+  var navbar = document.getElementById('navbar');
+  function handleScroll() { if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 30); }
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+
+  var revealEls = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(function(el) { observer.observe(el); });
+
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      document.querySelectorAll('.hero .reveal').forEach(function(el) { el.classList.add('visible'); });
+    }, 100);
+  });
+
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var menuOpen = false;
+  function openMenu() {
+    menuOpen = true; mobileMenu.classList.add('open'); document.body.style.overflow = 'hidden';
+    var s = hamburger.querySelectorAll('span');
+    s[0].style.transform = 'translateY(7px) rotate(45deg)'; s[1].style.opacity = '0';
+    s[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+  }
+  function closeMenu() {
+    menuOpen = false; mobileMenu.classList.remove('open'); document.body.style.overflow = '';
+    var s = hamburger.querySelectorAll('span');
+    s[0].style.transform = ''; s[1].style.opacity = ''; s[2].style.transform = '';
+  }
+  if (hamburger) hamburger.addEventListener('click', function() { menuOpen ? closeMenu() : openMenu(); });
+  document.querySelectorAll('.mobile-link').forEach(function(l) { l.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && menuOpen) closeMenu(); });
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var id = this.getAttribute('href');
+      if (id === '#') return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.scrollY - 68;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+
+  document.querySelectorAll('.project-card, .contact-card, .cert-card, .service-card, .testimonial-card').forEach(function(card) {
+    card.addEventListener('mousemove', function(e) {
+      var r = card.getBoundingClientRect();
+      var x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+      var y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
+      card.style.background = 'radial-gradient(circle at ' + x + '% ' + y + '%, rgba(59,130,246,0.05) 0%, var(--bg-surface) 60%)';
+    });
+    card.addEventListener('mouseleave', function() { card.style.background = ''; });
+  });
+
+  bindLangBtns();
+  var saved = '';
+  try { saved = localStorage.getItem('ns-lang') || ''; } catch(e) {}
+  applyLang(saved && i18n[saved] ? saved : 'en');
+
+})();
+
+</script>
+</body>
+</html>

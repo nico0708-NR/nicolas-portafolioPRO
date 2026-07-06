@@ -1,0 +1,57 @@
+PORTAFOLIO — NICOLÁS RODRÍGUEZ (Versión Negocio Internacional)
+================================================================
+
+Este ZIP incluye DOS formas de usar el mismo sitio:
+
+1) PARA ABRIR DIRECTO EN TU COMPUTADOR (doble clic)
+   -------------------------------------------------
+   Usa el archivo:  index_standalone.html
+
+   Tiene todo el CSS y JavaScript incrustado adentro, así que funciona
+   perfecto sin importar dónde lo guardes o cómo lo abras. Doble clic
+   y se ve completo, con colores, animaciones y el selector de idioma
+   funcionando.
+
+
+2) PARA SUBIR A GITHUB / RENDER / NETLIFY (producción)
+   ----------------------------------------------------
+   Usa estos TRES archivos juntos, en la misma carpeta:
+     - index.html
+     - styles.css
+     - script.js
+
+   Esta es la estructura correcta para desplegar el sitio en internet.
+   NO uses index_standalone.html para esto — usa los tres por separado.
+
+
+QUÉ CAMBIÓ EN ESTA VERSIÓN
+---------------------------
+- Todo el copy fue reescrito en inglés de negocios (nativo, no traducción
+  literal), pensado para dueños de PyMEs en EE.UU., Canadá, Suiza,
+  Australia y Alemania.
+- Nuevas secciones: Services, Why Choose Me, My Process, Testimonials
+  (con placeholders claramente marcados para reemplazar cuando tengas
+  clientes reales).
+- El "Sobre mí" ahora está enfocado en el problema del negocio, no en ti.
+- Los 5 proyectos se reescribieron con estructura Problema → Solución →
+  Impacto, en vez de solo listar tecnologías.
+- El selector de idiomas ahora es EN (por defecto) / ES. Se quitaron
+  PT/FR de esta versión para no bajar la calidad del copy — si los
+  quieres de vuelta, dímelo y los agrego con el mismo nivel de detalle.
+- Se mantiene toda la animación, el modo oscuro, el stack (HTML/CSS/JS
+  vanilla) y la estructura de archivos original.
+- Los certificados y el stack técnico se mantienen como sección de
+  confianza (credenciales verificadas).
+
+
+IMPORTANTE
+----------
+Si abres "index.html" (opción 2) directo con doble clic en tu
+computador, puede verse todo negro o sin estilos, porque algunos
+navegadores bloquean la carga de archivos CSS/JS locales por
+seguridad. Para ver el portafolio funcionando en tu PC, usa siempre
+"index_standalone.html".
+
+Para producción (cuando ya esté en un servidor real como Render o
+Netlify), usa los tres archivos separados — ahí sí funciona sin
+problema.
